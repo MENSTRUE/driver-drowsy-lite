@@ -1,0 +1,29 @@
+{
+  "task": "eye_state_classification",
+  "architecture": "tiny_cnn",
+  "classes": [
+    "open",
+    "closed"
+  ],
+  "positive_class": "closed",
+  "input": {
+    "shape": [
+      "batch",
+      1,
+      64,
+      64
+    ],
+    "dtype": "float32",
+    "range": [
+      0,
+      1
+    ],
+    "preprocessing": "PIL convert('L') -> resize 64x64 BILINEAR -> /255"
+  },
+  "output": "logits [open, closed]; p_closed = softmax(logits / temperature)[:, 1]",
+  "temperature": 1.51,
+  "threshold": 0.5549999999999999,
+  "dataset": "MRL Eyes 2018_01",
+  "seed": 42,
+  "smoke_test": false
+}

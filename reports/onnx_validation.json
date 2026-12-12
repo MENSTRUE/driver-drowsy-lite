@@ -1,0 +1,8 @@
+{
+  "max_abs_prob_diff": 2.175569534301758e-06,
+  "decision_agreement": 1.0,
+  "median_ms": 0.22349950006628205,
+  "p95_ms": 0.30120939998141694,
+  "size_mb": 0.17669,
+  "latency_scope": "ONNX Runtime CPU, batch 1, hanya inferensi model, mesin notebook ini"
+}

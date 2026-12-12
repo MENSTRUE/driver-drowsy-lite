@@ -1,0 +1,6 @@
+{
+  "champion": "tiny_cnn",
+  "temperature": 1.51,
+  "threshold": 0.5549999999999999,
+  "selected_on": "validation"
+}

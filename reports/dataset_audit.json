@@ -1,0 +1,23 @@
+{
+  "total_png": 84898,
+  "parsed": 84898,
+  "unparsed": 0,
+  "corrupt": 0,
+  "subjects": 37,
+  "folder_mismatch": 0,
+  "exact_duplicate_groups": 38,
+  "conflicting_label_groups": 33,
+  "cross_subject_duplicate_groups": 0,
+  "removed_images": 71,
+  "clean_images": 84827,
+  "closed": 41911,
+  "open": 42916,
+  "width_range": [
+    52,
+    299
+  ],
+  "height_range": [
+    52,
+    299
+  ]
+}

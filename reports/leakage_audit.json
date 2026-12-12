@@ -1,0 +1,9 @@
+{
+  "subject_overlap": 0,
+  "exact_md5_overlap": 0,
+  "dhash_collision_with_train": {
+    "val": 50,
+    "test": 250
+  },
+  "note": "Tabrakan dHash 8x8 hanya indikator kemiripan visual (mata mudah mirip), bukan bukti duplikat. Identitas orang diambil dari ID subjek dataset dan tidak diverifikasi terpisah."
+}

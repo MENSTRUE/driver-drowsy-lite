@@ -1,0 +1,31 @@
+{
+  "config": {
+    "data_root": "/kaggle/input/datasets/loliwibu/day-58",
+    "out_dir": "/kaggle/working/day58_eye_closure",
+    "seed": 42,
+    "img_size": 64,
+    "batch_size": 256,
+    "epochs": 20,
+    "patience": 4,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "split": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "split_trials": 20000,
+    "workers": 4
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "smoke_test": false
+  }
+}
