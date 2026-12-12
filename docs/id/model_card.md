@@ -1,51 +1,15 @@
-# Day 58 DriverDrowsy Lite: Model Card & Evaluasi
+# Model Card — DriverDrowsy Lite (`tiny_cnn` / `eye_state.onnx`)
 
-## Penggunaan
-Prototipe riset untuk status mata pada potongan mata. Bukan sistem keselamatan dan bukan detektor kantuk.
+## 1. Identitas & Penggunaan yang Dimaksud
+- **Arsitektur Champion:** `tiny_cnn` (`TinyEyeNet`, `43,234` parameter), diekspor ke `models/eye_state.onnx` (`~0.18 MB`, Git LFS).
+- **Intended Use:** Prototipe klasifikasi biner status mata (`open` vs `closed`) pada citra potongan mata (`eye crop`) `64x64` grayscale.
+- **Out-of-Scope Use:** Bukan detektor kantuk/kelelahan pengemudi yang tervalidasi, bukan pendeteksi wajah/mata otomatis, dan bukan sistem keselamatan kendaraan.
 
-## Data dan split
-MRL Eyes 2018_01, 84,827 gambar bersih, 37 subjek, split disjoint per subjek.
+## 2. Input, Output & Metrik Held-Out Test
+- **Input:** Tensor `float32` `(N, 1, 64, 64)` dalam rentang `[0.0, 1.0]` (`L -> 64x64 BILINEAR -> / 255.0`).
+- **Output:** Logits `[open, closed]`; probabilitas terkalibrasi `softmax(logits / 1.510)[:, 1]` dibanding `threshold = 0.555`.
+- **Test Set (`12,904` gambar, `6` subjek baru):** `accuracy = 0.9824`, `macro_f1 = 0.9824` (`95% CI: 0.9447 – 0.9875`), `precision_closed = 0.9763`, `recall_closed = 0.9877`, `roc_auc = 0.9987`, `ece = 0.0093`.
 
-| split | subjects | images | closed_ratio |
-|---|---|---|---|
-| test | 6 | 12904 | 0.4856 |
-| train | 25 | 59420 | 0.4944 |
-| val | 6 | 12503 | 0.5012 |
-
-## Perbandingan validation
-| model | macro_f1 | balanced_accuracy | recall_closed |
-|---|---|---|---|
-| tiny_cnn | 0.9553 | 0.9553 | 0.9639 |
-| mobilenet_v3_small | 0.9327 | 0.9327 | 0.9726 |
-| hog_logreg | 0.8612 | 0.8621 | 0.7860 |
-| majority | 0.3328 | 0.5000 | 0.0000 |
-
-Champion: `tiny_cnn` (temperature 1.510, threshold 0.555)
-
-CNN > HOG baseline (validation): **True**
-
-## Test held-out
-| metric | value |
-|---|---|
-| accuracy | 0.9824 |
-| balanced_accuracy | 0.9826 |
-| macro_f1 | 0.9824 |
-| precision_closed | 0.9763 |
-| recall_closed | 0.9877 |
-| roc_auc | 0.9987 |
-| ece | 0.0093 |
-
-95% CI macro-F1 (subject bootstrap): 0.9447 - 0.9875
-
-![Evaluation](../../assets/plots/03_test_evaluation.png)
-
-## ONNX
-0.18 MB, median 0.22 ms (CPU), agreement 100.0000%
-
-## Keterbatasan
-- Satu dataset; belum ada evaluasi eksternal.
-- Jumlah subjek test sedikit.
-- Butuh potongan mata; lokalisasi mata tidak dievaluasi.
-- Gangguan ketahanan bersifat sintetis.
-- PERCLOS dan deteksi kantuk belum dievaluasi.
-- Lisensi dataset perlu diverifikasi di sumber asli sebelum redistribusi.
+## 3. Bias, Keterbatasan & Etika/Privasi
+- Subkelompok kacamata (`glasses=1`) dan sensor tertentu (`sensor=02`, `recall_closed=0.5349`) serta gangguan `noise_0.08` (`macro-F1=0.6373`) dan `dark_x0.4` (`macro-F1=0.8605`) menunjukkan sensitivitas terhadap kondisi visual tertentu.
+- Tidak menyimpan foto ke disk server saat inferensi API.
